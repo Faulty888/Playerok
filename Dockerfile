@@ -1,6 +1,15 @@
-FROM python:3.12-slim
-WORKDIR /app
-COPY GamePort_Railway_Test.tar.gz /tmp/gameport-source.tar.gz
-RUN tar -xzf /tmp/gameport-source.tar.gz -C /app && rm /tmp/gameport-source.tar.gz && python -m pip install --no-cache-dir "gunicorn>=23,<25"
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-CMD ["gunicorn","-c","gunicorn.conf.py","timeweb_app:application"]
+FROM nginx:alpine
+
+RUN apk add --no-cache unzip
+
+COPY Playerok_v28.zip /tmp/site.zip
+
+RUN unzip -o /tmp/site.zip -d /tmp/site && \
+    find /tmp/site -type f -name "*.html" | head -n 1 | \
+    xargs -I {} cp "{}" /usr/share/nginx/html/index.html
+
+RUN sed -i 's/listen  *80;/listen 8080;/g' /etc/nginx/conf.d/default.conf
+
+EXPOSE 8080
+
+CMD ["nginx", "-g", "daemon off;"]
