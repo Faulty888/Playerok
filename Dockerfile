@@ -2,7 +2,7 @@ FROM nginx:alpine
 
 RUN apk add --no-cache unzip
 
-COPY Playerok_v28.zip /tmp/site.zip
+COPY Playerok_v28.html /tmp/site.zip
 
 RUN unzip -o /tmp/site.zip -d /tmp/site && \
     find /tmp/site -type f -name "*.html" | head -n 1 | \
