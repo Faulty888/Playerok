@@ -1,6 +1,16 @@
 FROM node:24-alpine
-ENV NODE_ENV=production DATA_DIR=/data
+
 WORKDIR /app
-COPY PMarket_v2.js ./
+
+ENV NODE_ENV=production
+ENV DATA_DIR=/data
+
+RUN apk add --no-cache unzip
+
+COPY PMarket_Telegram_v2.zip /tmp/project.zip
+
+RUN unzip -o /tmp/project.zip -d /app && rm /tmp/project.zip
+
 EXPOSE 8080
-CMD ["node", "PMarket_v2.js"]
+
+CMD ["node", "server.js"]
