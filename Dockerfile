@@ -7,7 +7,7 @@ ENV DATA_DIR=/data
 
 RUN apk add --no-cache unzip
 
-COPY PMarket_Telegram_v2.zip /tmp/project.zip
+COPY PMarket_Telegram_v3.zip /tmp/project.zip
 
 RUN unzip -o /tmp/project.zip -d /app && rm /tmp/project.zip
 
